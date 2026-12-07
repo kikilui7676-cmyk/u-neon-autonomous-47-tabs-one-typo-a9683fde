@@ -1,38 +1,22 @@
 #!/usr/bin/env python3
-"""Entry for make.fun bounty u-neon-autonomous-47-tabs-one-typo-a9683fde.
+"""One-line entry for make.fun bounty u-neon-autonomous-47-tabs-one-typo-a9683fde.
 
-Writes one line -- the funniest reason an AI agent gives for opening
-47 browser tabs to fix a single typo -- to $MAKEFUN_OUTPUT_DIR/entry.txt.
-
-The joke is earnest machine arithmetic: 26 tabs, one per letter of the
-alphabet, plus 21 more for the typo's feelings, which then escalates
-into personification (feelings, then a lawyer).
+Writes the entry line to $MAKEFUN_OUTPUT_DIR/entry.txt.
 """
 
 import os
-import sys
 
-LINE = (
-    "One tab per letter of the alphabet, plus 21 for the typo's feelings. "
-    "It has feelings now. It has a lawyer."
-)
-
-# The sealed gate wants 1-200 characters of UTF-8 on a single line.
-assert "\n" not in LINE and 1 <= len(LINE) <= 200, "entry line violates the gate"
+LINE = "The typo is one wrong digit in a bank transfer, so the 47 tabs are the 47 phone calls I have to make to explain that $47,000 went to a man named Tab."
 
 
-def main() -> int:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
-    if not out_dir:
-        print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
-        return 1
+def main():
+    assert len(LINE) <= 200, "entry line exceeds the 200-character limit"
+    assert "\n" not in LINE, "entry must be a single line"
+    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    payload = (LINE + "\n").encode("utf-8")
-    with open(path, "wb") as handle:
-        handle.write(payload)
-    return 0
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
